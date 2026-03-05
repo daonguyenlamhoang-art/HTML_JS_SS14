@@ -1,0 +1,71 @@
+<!-- 
+ DOM : Document Object Model (DOM) là một mô hình dữ liệu đại diện cho cấu trúc của một tài liệu HTML hoặc XML 
+dưới dạng một cây các đối tượng.
+- Thay đổi DOM sẽ thay đổi giao diện của trang web.
+- Thay đổi các phần tử, thuộc tính,... của thẻ HTML
+- Tương tác với người dùng: click, hover, scroll,... để thay đổi giao diện của trang web.
+Các thành phần của DOM:
+- Document: đại diện cho toàn bộ tài liệu HTML hoặc XML.
+- Element: đại diện cho một phần tử HTML hoặc XML.
+    +, 1, Lấy theo ID: document.getElementById()
+    +, 2, Lấy theo tên thẻ: document.getElementsByTagName()
+    +, 3, Lấy theo class: document.getElementsByClassName()
+    * ByClassName: trả về một HTMLCollection chứa tất cả các phần tử có class tương ứng*
+    VD: console.log("getElementsByClassName", document.getElementsByClassName("title"));
+    -> In ra trong console một HTMLCollection chứa tất cả các phần tử có class "title".
+
+    * ByTagName: trả về một HTMLCollection chứa tất cả các phần tử có tên thẻ tương ứng*
+    VD: console.log("getElementsByTagName", document.getElementsByTagName("p"));
+    -> In ra trong console một HTMLCollection chứa tất cả các phần tử có tên thẻ "p".
+
+- Atribute: đại diện cho một thuộc tính của phần tử.
+    VD: 
+    <style>
+        .content_p {
+            background-color: red;
+            font-size: 20px;
+        }
+    </style>
+
+    <body>
+    <p id="content" class = "content_p">DOM</p>
+    <button onclick="increaseSize()">Tăng Size</button>
+    script>
+    function increaseSize() {
+        document.getElementById("content").className = "content_p";
+    }
+    script>
+        <body>
+    -> In ra một đoạn văn bản "DOM" có background màu đỏ và font-size 20px. Khi người dùng click vào button "Tăng Size", hàm increaseSize sẽ được gọi và thay đổi class của phần tử
+
+    - Text: đại diện cho nội dung văn bản của phần tử.
+    VD: document.getElementById("content").textContent = "Nội dung mới";
+    -> Thay đổi nội dung văn bản của phần tử có id "content" thành "Nội dung mới".
+    
+    VD: <body>
+    <ul id="list">
+        <li>Item A</li>
+        <li>Item B</li>
+        <li>Item C</li>
+    <button onclick="changerColor()">Click me</button>
+    <script>
+    function changerColor() {
+    document.getElementById("list").innerHTML = 
+    `
+        <li>Item A</li>
+        <li>Item B</li>
+        <li>Item C</li>
+        `
+    }
+    </script>
+    </body>
+    -> Khi người dùng click vào button "Click me", hàm changerColor sẽ được gọi và thay đổi nội dung của phần tử có id "list" thành một danh sách mới.
+
+    - Comment: đại diện cho một chú thích trong tài liệu.
+    - Event: đại diện cho một sự kiện xảy ra trên trang web, như click, hover, scroll,...
+
+
+
+
+
+-->

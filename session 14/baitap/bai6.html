@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Danh Sách Sản Phẩm Chợ Tết</h1>
+
+    <ul id="product-list">
+    </ul>
+    <form id="product-form">
+        <input type="text" id="product-name" placeholder="Tên sản phẩm">
+        <input type="number" id="product-price" placeholder="Giá (VND)">
+        <button type="submit">Thêm Sản Phẩm</button>
+        <input type="text" id="search-input" placeholder="Tìm sản phẩm...">
+        <div class="sort-controls">
+            <button id="sort-asc" type="button">Sắp xếp giá: Thấp → Cao</button>
+            <button id="sort-desc" type="button">Sắp xếp giá: Cao → Thấp</button>
+        </div>
+    </form>
+    <scrip>
+        <script>
+            const data = [
+                { id: 1, name: "Bánh Chưng", price: 150000 },
+                { id: 2, name: "Giò Lụa", price: 180000 },
+                { id: 3, name: "Cành Đào", price: 500000 },
+                { id: 4, name: "Mứt Tết", price: 120000 },
+                { id: 5, name: "Bao Lì Xì", price: 25000 },
+                { id: 6, name: "Dưa Hấu Tết", price: 80000 }
+            ];
+
+            const list = document.getElementById("product-list");
+            const btnAsc = document.getElementById("sort-asc");
+            const btnDesc = document.getElementById("sort-desc");
+
+            function showProducts() {
+
+                list.innerHTML = "";
+
+                data.forEach(function (p) {
+
+                    const li = document.createElement("li");
+                    li.className = "product-item";
+
+                    li.textContent = p.name + " - " + p.price.toLocaleString() + " VND";
+
+                    list.appendChild(li);
+
+                });
+
+            }
+
+            showProducts();
+
+            btnAsc.addEventListener("click", function () {
+
+                data.sort(function (a, b) {
+                    return a.price - b.price;
+                });
+
+                showProducts();
+
+            });
+
+            btnDesc.addEventListener("click", function () {
+
+                data.sort(function (a, b) {
+                    return b.price - a.price;
+                });
+
+                showProducts();
+
+            });
+
+        </script>
+</body>
+
+</html>
